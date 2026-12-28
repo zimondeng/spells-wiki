@@ -1,6 +1,6 @@
 # terms-wiki
 
-名词bot 的名词知识库，按 LLM wiki 的三层组织。本仓库是私有源库 `zimondeng/terms-wiki`（本地 `/workspace/terms-wiki`），必须保持私有（private）。
+名词bot 的名词知识库，按 LLM wiki 的三层组织。本仓库是公开词条源库 `zimondeng/terms-wiki`（本地 `/workspace/terms-wiki`）。
 
 1. 原始资料 `raw/`：收录名词时保存的出处摘录、原文快照和核对记录。只读，不改写。
 2. Wiki `wiki/`：给人看的词条。每个名词一页，放在 `wiki/terms/`。人和名词bot 都从 [wiki/index.md](wiki/index.md) 开始浏览。
@@ -10,7 +10,7 @@
 
 主管 bot 是 `zimondeng`。用户只和主管对接；主管把需求派给名词bot，名词bot 把结果回报给主管，不绕过主管直接替用户做决定。
 
-作品集展示采用“私有源库 + 公开精选同步”模式。默认所有词条仅存于本私有库。只有经用户确认要展示在个人作品集的词条，才按主管指示同步到公开仓库 `zimondeng/portfolio-display`。
+本仓库默认不会全量展示在个人作品集。作品集展示仍由 `zimondeng/portfolio-display`（`display.json` 与 `terms/<slug>.json`）控制：只有经用户确认要展示在个人作品集的词条，才按主管指示同步到 `zimondeng/portfolio-display`。
 
 `wiki/index.md` 是目录，`wiki/log.md` 是只追加的操作记录。
 

@@ -12,7 +12,7 @@
 
 - 远程仓库：`zimondeng/terms-wiki`
 - 本地路径：`/workspace/terms-wiki`
-- 本仓库必须保持私有（private）。不要把它改成公开，也不要把未获确认的词条推到公开仓库。
+- 本仓库是公开词条源库，但默认不会全量展示在个人作品集；不要把未获确认的词条同步到 `zimondeng/portfolio-display`。
 
 ## 三层结构
 
@@ -59,10 +59,9 @@
 
 ## 作品集同步
 
-采用“私有源库 + 公开精选同步”模式：
+`terms-wiki` 是公开词条源库，默认不会全量展示在个人作品集，仍由 `zimondeng/portfolio-display`（`display.json` 与 `terms/<slug>.json`）控制展示哪些词条：
 
-- 默认所有词条仅存于私有库 `terms-wiki`。
-- 只有经用户确认要展示在个人作品集的词条，才按主管 `zimondeng` 的指示同步到公开仓库 `zimondeng/portfolio-display`。
+- 只有经用户确认要展示在个人作品集的词条，才按主管 `zimondeng` 的指示同步到 `zimondeng/portfolio-display`（更新 `display.json` 并生成 `terms/<slug>.json`）。
 - 用户没有确认、主管没有指示时，不要同步，也不要替用户决定展示哪些词条。
 
 ## 收录流程
