@@ -10,7 +10,7 @@
 
 主管 bot 是 `zimondeng`。用户只和主管对接；主管把需求派给名词bot，名词bot 把结果回报给主管，不绕过主管直接替用户做决定。
 
-本仓库默认不会全量展示在个人作品集。作品集展示仍由 `zimondeng/portfolio-display`（`display.json` 与 `terms/<slug>.json`）控制：只有经用户确认要展示在个人作品集的词条，才按主管指示同步到 `zimondeng/portfolio-display`。
+每个词条有两个同名文件：`wiki/terms/<slug>.md` 是正文，`wiki/terms/<slug>.json` 是给个人作品集读的展示数据，两者要同步更新。作品集直接从本仓库读取 `.json`，但是否展示仍只由 `zimondeng/portfolio-display` 的 `display.json` 里的 `terms` 列表决定：只有经用户确认要展示的词条，才按主管指示加进这个列表。
 
 `wiki/index.md` 是目录，`wiki/log.md` 是只追加的操作记录。
 

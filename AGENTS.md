@@ -27,7 +27,8 @@
 | 规则文件（schema） | `AGENTS.md` |
 | 仓库说明 | `README.md` |
 | 原始资料 | `raw/`，按名词分子目录 `raw/<slug>/` |
-| 单个名词词条 | `wiki/terms/<slug>.md` |
+| 单个名词词条（正文） | `wiki/terms/<slug>.md` |
+| 单个名词的展示数据（给作品集读） | `wiki/terms/<slug>.json` |
 | 目录 | `wiki/index.md` |
 | 操作记录 | `wiki/log.md` |
 
@@ -59,15 +60,18 @@
 
 ## 作品集同步
 
-`terms-wiki` 是公开词条源库，默认不会全量展示在个人作品集，仍由 `zimondeng/portfolio-display`（`display.json` 与 `terms/<slug>.json`）控制展示哪些词条：
+`terms-wiki` 是公开词条源库，作品集直接从本仓库读取词条的展示数据：
 
-- 只有经用户确认要展示在个人作品集的词条，才按主管 `zimondeng` 的指示同步到 `zimondeng/portfolio-display`（更新 `display.json` 并生成 `terms/<slug>.json`）。
-- 用户没有确认、主管没有指示时，不要同步，也不要替用户决定展示哪些词条。
+- `wiki/terms/<slug>.md` 是正文，给人阅读；`wiki/terms/<slug>.json` 是给作品集读的展示数据。两者必须同步更新：改了 `.md` 的内容，要同时更新同名 `.json`，反之亦然。
+- `.json` 字段固定为：`slug`、`name`、`en`、`domain`、`source`、`oneLiner`、`aiHighlight`、`explanation`（数组）、`aiComparison`（含 `verbose` 和 `concise`）、`whenToUse`（数组）、`pitfalls`（数组）、`updatedAt`。内容取自 `.md`，不新增说法；`source` 用纯文本写链接，例如「英文维基百科条目 Lint (software)（https://en.wikipedia.org/wiki/Lint_(software)）」，不要用 Markdown 链接，因为作品集按纯文本显示。
+- 有 `.json` 不代表会展示。是否展示仍只由 `zimondeng/portfolio-display` 的 `display.json` 里的 `terms` 列表决定。只有经用户确认要展示的词条，才按主管 `zimondeng` 的指示加进这个列表。
+- 用户没有确认、主管没有指示时，不要改 `display.json`，也不要替用户决定展示哪些词条。
+- 过渡期说明：新作品集页面上线前，`portfolio-display/terms/<slug>.json` 里还留着旧副本供线上页面读取，内容与本仓库一致。等主管通知后再清理。
 
 ## 收录流程
 
 1. 接到主管派发的名词需求时，先读 `wiki/index.md`，再打开相关词条，看是否已经收录。已收录时更新原页，不要另起一页互相矛盾的记录。
 2. 核实出处。能核对的来源保存到 `raw/<slug>/`。核对不到就在词条里写明来源不明。
-3. 按上面的五部分写 `wiki/terms/<slug>.md`。
+3. 按上面的五部分写 `wiki/terms/<slug>.md`，并按「作品集同步」一节生成或更新同名 `wiki/terms/<slug>.json`。
 4. 更新 `wiki/index.md`，并向 `wiki/log.md` 追加一条记录，写明日期和做了什么。
 5. 把结果回报给主管。提交并推送到本仓库的 `main` 分支，只提交这份 wiki 的改动。

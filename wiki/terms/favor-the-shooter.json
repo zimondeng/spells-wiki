@@ -1,0 +1,31 @@
+{
+  "slug": "favor-the-shooter",
+  "name": "优先判定开枪者",
+  "en": "Favor the Shooter",
+  "domain": "游戏设计",
+  "source": "所属领域：游戏网络同步、联网射击游戏、命中判定。 可以核实的出处： Valve 开发者社区 Source Multiplayer Networking（https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking） 的 Lag compensation 一节说明了这种回溯：延迟补偿系统保存所有玩家最近一秒的位置历史；执行用户指令时，服务器估算指令产生的时间，然后“moves all other players - only players - back to where they were at the command execution time”（把其他玩家移回他们在指令执行时间所处的位置），执行指令并正确检测命中，之后再把玩家恢复到原来的位置。 同页解释了为什么需要这样做：玩家在客户端时间开枪，射击信息传到服务器时，目标可能已经移动到别的位置，服务器如果不补偿，就检测不到这次命中。 Overwatch 官方论坛上的玩家文章 Design Discussion: Networking and Favor the Shooter（https://us.forums.blizzard.com/en/overwatch/t/design-discussion-networking-and-favor-the-shooter/227798）（作者自称独立游戏开发者，不是官方设计文档）写道：“Favor the shooter means that the server will tend to agree with whatever was sent to it by the shooter's client as opposed to what was sent by the person being shot.” Vineer 的清单收录了 favor the shooter，shane wei 注释为「优先判定开枪者」。",
+  "oneLiner": "优先判定开枪者是联网射击游戏中的一种命中判定原则：由于网络延迟，开枪者和被击中者看到的画面并不一致，服务器在判定是否命中时倾向于按开枪者当时看到的画面来判断，通常通过把其他玩家的位置回溯到开枪者发出射击时的状态来实现。",
+  "aiHighlight": "让 AI 实现联网射击的命中判定时，要求用优先判定开枪者（favor the shooter）的延迟补偿，并指定回溯上限。",
+  "explanation": [
+    "这个词值钱，是因为它用一个短语说清了联网射击游戏里一个核心的公平性取舍。",
+    "网络传输需要时间。开枪者看到的敌人位置，其实是稍早之前的位置；射击信息到达服务器时，敌人可能已经移动。如果服务器按自己当前的状态判定，开枪者明明瞄准了，却可能打不中。",
+    "延迟补偿的做法是：服务器保存最近一段时间里各个玩家的位置。收到射击指令后，根据开枪者的延迟，把其他玩家回溯到开枪者开枪时看到的位置，再判定是否命中。这样，开枪者看到的命中更容易被服务器承认。",
+    "代价是被击中的一方可能觉得不公平：自己已经躲到掩体后面，却仍然被判定击中。这就是“优先判定开枪者”这个名字所表达的取舍。回溯的时间通常有上限，延迟过高时补偿会受限。"
+  ],
+  "aiComparison": {
+    "verbose": "我们的联网射击游戏里，玩家反馈说自己瞄准了敌人开枪，但服务器经常判定没打中。原因可能是射击信息传到服务器时，敌人已经移动了。请在服务器上保存每个玩家最近一段时间的位置历史，收到射击指令后，根据开枪玩家的网络延迟，把其他玩家的位置回退到开枪玩家开枪时看到的状态，再判断是否命中，判断完之后恢复原来的位置。回退的时间最多不超过 200 毫秒。请实现这个逻辑，并写测试验证。",
+    "concise": "命中判定用优先判定开枪者（favor the shooter）：服务器保存玩家位置历史，按开枪者的延迟回溯其他玩家后判定命中，回溯上限 200 毫秒。"
+  },
+  "whenToUse": [
+    "设计联网射击游戏的命中判定时，决定是否采用服务器回溯，以及回溯时间的上限。",
+    "排查“明明打中了却没判定”或“已经躲进掩体却被击中”的问题时，检查延迟补偿的实现和回溯上限。",
+    "让 AI 实现命中判定时，明确说明服务器保存位置历史的时长、如何估算射击时间、回溯哪些对象。"
+  ],
+  "pitfalls": [
+    "优先判定开枪者不是让开枪者作弊，而是为了补偿网络延迟带来的画面差异。",
+    "它对被击中者可能显得不公平。延迟越高，这种感受越明显。",
+    "回溯时间需要上限，否则高延迟玩家可能获得不合理的优势。",
+    "服务器不能直接相信客户端报告的“我打中了”，因为客户端可能被篡改。Valve 的文档也说明了这一点。"
+  ],
+  "updatedAt": "2026-12-29"
+}
