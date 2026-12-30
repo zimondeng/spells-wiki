@@ -12,7 +12,7 @@
 
 - 远程仓库：`zimondeng/terms-wiki`
 - 本地路径：`/workspace/terms-wiki`
-- 本仓库是公开词条源库，但默认不会全量展示在个人作品集；不要把未获确认的词条同步到 `zimondeng/portfolio-display`。
+- 本仓库是公开词条源库，但默认不会全量展示在个人作品集；是否展示由作品集的展示列表决定，见「作品集同步」一节。
 
 ## 三层结构
 
@@ -64,9 +64,8 @@
 
 - `wiki/terms/<slug>.md` 是正文，给人阅读；`wiki/terms/<slug>.json` 是给作品集读的展示数据。两者必须同步更新：改了 `.md` 的内容，要同时更新同名 `.json`，反之亦然。
 - `.json` 字段固定为：`slug`、`name`、`en`、`domain`、`source`、`oneLiner`、`aiHighlight`、`explanation`（数组）、`aiComparison`（含 `verbose` 和 `concise`）、`whenToUse`（数组）、`pitfalls`（数组）、`updatedAt`。内容取自 `.md`，不新增说法；`source` 用纯文本写链接，例如「英文维基百科条目 Lint (software)（https://en.wikipedia.org/wiki/Lint_(software)）」，不要用 Markdown 链接，因为作品集按纯文本显示。
-- 有 `.json` 不代表会展示。是否展示仍只由 `zimondeng/portfolio-display` 的 `display.json` 里的 `terms` 列表决定。只有经用户确认要展示的词条，才按主管 `zimondeng` 的指示加进这个列表。
+- 有 `.json` 不代表会展示。是否展示只由私有仓库 `zimondeng/portfolio` 根目录 `display.json` 里的 `terms` 列表决定（由主管维护，部署后生效）。只有经用户确认要展示的词条，才按主管 `zimondeng` 的指示加进这个列表。
 - 用户没有确认、主管没有指示时，不要改 `display.json`，也不要替用户决定展示哪些词条。
-- 过渡期说明：新作品集页面上线前，`portfolio-display/terms/<slug>.json` 里还留着旧副本供线上页面读取，内容与本仓库一致。等主管通知后再清理。
 
 ## 收录流程
 
