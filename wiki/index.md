@@ -28,6 +28,7 @@
 | --- | --- | --- | --- | --- | --- |
 | in-your-own-words | 用自己的话复述 | in your own words | Agent 工作流 | 用自己的话复述是在动手之前，让对方（在 AI 编程里是 Agent）不用照抄原文，而是用自己的语言重新说出对目标、需求和约束的理解，以便尽早发现理解偏差。 | [用自己的话复述](terms/in-your-own-words.md) |
 | wish-driven-programming | 许愿式编程 | your prompts should feel a little delusional | Agent 工作流 | 许愿式编程是直接给 AI 一个很高、甚至看起来不现实的结果目标，例如“提速 100 倍”“删掉一半代码但不破坏任何功能”，让模型自己寻找实现办法，而不是由人逐步规定做法；前提是必须有测试、类型、形式化验证等验证手段兜底，否则“许愿”得到的结果无法确认是否真的成立。 | [许愿式编程](terms/wish-driven-programming.md) |
+| conviction-check | 确信度追问 | new prompt i'm trying | Agent 工作流 | 确信度追问是在 AI 给出建议或决定之后，追问它“你对自己的建议有很高的确信吗？你愿意为这些决定冒生命危险吗？”，让它正面回答自己对这些建议有多确定。原帖没有说明这样做会带来什么效果。「确信度追问」是建议名。 | [确信度追问](terms/conviction-check.md) |
 
 ## 其他
 
