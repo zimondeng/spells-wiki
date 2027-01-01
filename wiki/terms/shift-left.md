@@ -60,7 +60,7 @@
 
 精准写法：
 
-> Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.
+> 修复这个问题，并把检查提前：想想什么本可以在我发现之前拦住它，加上这条规则，并展示没有你的修复时它会失败
 
 这句提示词来自 Addy Osmani 的帖子，不是 poteto 原帖的原文。poteto 原帖的原话是 “shift left”。
 
