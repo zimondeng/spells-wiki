@@ -3,30 +3,22 @@
   "name": "用自己的话复述",
   "en": "restate in your own words",
   "domain": "Agent 工作流",
-  "source": "所属领域：提示方法、AI 编程、Agent 工作流。出处：lauren（@poteto）的帖子 https://x.com/poteto/status/2104744961904394699 ，发布时间 2026-09-29 09:27（北京时间）。这是一条主帖，不是回复，也不是引用。正文为 “this has become one of my most used prompts recently:” 以及提示词 “restate in your own words what you think my goals are and what the problem i'm trying to solve is”。用户给出的中文表述：用你自己的话重述你认为我的目标是什么，以及我试图解决的问题是什么。现有词条曾写“没有找到她直接使用这个说法的原帖”，这句话不成立，应予更正；这条主帖就是她本人直接使用这个说法的原帖。Vineer 的清单 https://x.com/vineerpasam/status/2137157569718468858 收录了 “restate in your own words”。shane wei 的中文整理 https://x.com/szw666888/status/2137357470221943044 注释为「让 Agent 先用自己的话复述目标和问题」，并写道：“干活前先让它 restate in your own words 对齐理解。”这两处可以继续作为旁证，但不再是这个说法的主要依据。“动手之前”“对齐理解”“发现理解偏差”不是这条原帖写明的。这个说法本身是日常英语表达，没有专门的学术定义。",
+  "source": "所属领域：提示方法、AI 编程、Agent 工作流。出处：lauren（@poteto）的帖子 https://x.com/poteto/status/2104744961904394699 ，发布时间 2026-09-29 09:27（北京时间）。这是一条主帖，不是回复，也不是引用。正文为 “this has become one of my most used prompts recently:” 以及提示词 “restate in your own words what you think my goals are and what the problem i'm trying to solve is”。用户给出的中文表述：用你自己的话重述你认为我的目标是什么，以及我试图解决的问题是什么。",
   "oneLiner": "用自己的话复述是让对方用自己的话重述它认为你的目标是什么，以及你试图解决的问题是什么。poteto 把这句话当作提示词，并说它最近成了她最常用的提示词之一。",
   "aiHighlight": "把原帖的提示词直接发给 AI：restate in your own words what you think my goals are and what the problem i'm trying to solve is。",
   "explanation": [
-    "从原文能直接看出的内容：这是一条提示词。开头 “this has become one of my most used prompts recently” 说明作者最近经常用它，没有说明使用效果。提示词要求对方 “restate in your own words”：用你自己的话重述。要重述的是两件事：“what you think my goals are”（你认为我的目标是什么），以及 “what the problem i'm trying to solve is”（我试图解决的问题是什么）。“what you think” 限定的是对方自己的理解，不是把原话再抄一遍。",
-    "下面是对这条提示词的理解，不是原帖写明的内容：如果对方只是复制原文，你看不出它是否真的理解。它用自己的语言重新组织时，理解偏了的地方更容易露出来。原帖没有规定要在什么时候用这条提示词，也没有要求对方指出不清楚的地方，或者等你确认后再动手。这些是后来整理里加上的用法。",
-    "和当前保留名词的区分：第一性原理是重新推理问题的方法，用自己的话复述是让对方说出它理解的目标和问题。奥卡姆剃刀是在几个解释之间做取舍的原则，用自己的话复述不负责挑选解释。对抗性审查由另一方来挑错，用自己的话复述是让对方说出它自己的理解。消融实验靠对照实验结果来判断，用自己的话复述只是一条提示词，不产生实验结果。左移关心检查放在什么时候，用自己的话复述关心对方理解的目标和问题是什么。许愿式编程是在提出要达到什么结果，用自己的话复述是让 AI 说出它认为这个目标是什么。确信度追问问的是把握有多大，用自己的话复述问的是它理解的目标和问题是什么。"
+    "从原文能直接看出的内容：这是一条提示词。开头 “this has become one of my most used prompts recently” 说明作者最近经常用它。提示词要求对方 “restate in your own words”：用你自己的话重述。要重述的是两件事：“what you think my goals are”（你认为我的目标是什么），以及 “what the problem i'm trying to solve is”（我试图解决的问题是什么）。“what you think” 限定的是对方自己的理解，不是把原话再抄一遍。",
+    "和当前保留名词的区分：第一性原理是重新推理问题的方法，用自己的话复述是让对方说出它理解的目标和问题。奥卡姆剃刀是在几个解释之间做取舍的原则，用自己的话复述不负责挑选解释。对抗性审查由另一方来挑错，用自己的话复述是让对方说出它自己的理解。消融实验靠对照实验结果来判断，用自己的话复述只是一条提示词，不产生实验结果。左移是在纠正 Agent 时对它说的话，用自己的话复述关心对方理解的目标和问题是什么。许愿式编程是在提出要达到什么结果，用自己的话复述是让 AI 说出它认为这个目标是什么。确信度追问问的是把握有多大，用自己的话复述问的是它理解的目标和问题是什么。"
   ],
   "aiComparison": {
     "verbose": "请不要照抄我刚才说的话，用你自己的语言重新说一遍：你认为我的目标是什么，以及我试图解决的问题是什么。",
     "concise": "restate in your own words what you think my goals are and what the problem i'm trying to solve is"
   },
   "whenToUse": [
-    "把原帖的提示词直接发给 AI：restate in your own words what you think my goals are and what the problem i'm trying to solve is。",
-    "看它重述出来的目标和问题，是否就是你要的目标和你要解决的问题。",
-    "如果它只是照抄你的原话，可以再要求它换成自己的话。",
-    "以上用法是根据提示词本身整理的建议。原帖没有给出具体的使用步骤。"
+    "把原帖的提示词直接发给 AI：restate in your own words what you think my goals are and what the problem i'm trying to solve is。"
   ],
   "pitfalls": [
-    "重述如果只是复制原文，就看不出对方是否理解。原话要求的是 “in your own words”。",
-    "原帖要求重述的是目标和要解决的问题，没有要求重述范围、约束或验收标准。不要把后来加上的这些内容说成原帖的要求。",
-    "原帖没有说这条提示词已经验证有效。作者的说法是它最近成了她最常用的提示词之一。",
-    "重述对了，不等于后面做出来的结果也对。原帖没有把重述说成结果正确的证明。",
-    "现有词条里“没有找到她直接使用这个说法的原帖”的说法已经过时，应以这条主帖为准。"
+    "原话要求的是 “in your own words”。"
   ],
   "updatedAt": "2027-01-01"
 }

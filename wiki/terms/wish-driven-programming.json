@@ -3,28 +3,21 @@
   "name": "许愿式编程",
   "en": "Wish-Driven Programming",
   "domain": "Agent 工作流",
-  "source": "所属领域：Agent 工作流、提示方法、AI 编程。出处：lauren（@poteto）的帖子 https://x.com/poteto/status/2126754224843473374 ，正文为 “your prompts should feel a little delusional”，下列四个例子：“make this 100x faster”“delete half the codebase without breaking anything”“turn every bug we've ever fixed into a property test”“find all implicit invariants, formally prove them or find counterexamples”。shane wei 的中文整理帖 https://x.com/szw666888/status/2137357470221943044 把这种做法称为「许愿式编程」，并引用了上面这句原话和四个例子。「许愿式编程」这个中文名来自 shane wei，不是 poteto 原话。shane wei 另外列的三个例子（make it really fast、this shit keeps breaking、needs to support 1,000 concurrent players）和“只要你品味够好”这句，在 poteto 的这条帖子里没有，也没有找到出处，未核实，不作为本词条的依据。“必须有验证兜底”不是这条原帖里写的，来自 shane wei 的整理：“提示词和文字规则排在最底层……实证验证，还有类型、测试、形式化证明这些确定性约束，才是能把‘许愿’兜住的真东西。”收录时对照过 poteto 2026-12-07 的帖子，她列出的 7 层技术清单里，第 7 层是 rules、skills、prompts。",
-  "oneLiner": "许愿式编程是直接给 AI 一个很高、甚至看起来不太现实的结果目标，例如“提速 100 倍”“删掉一半代码但不破坏任何功能”，让模型自己去找实现办法，而不是由人一步步规定怎么做；前提是必须有验证手段兜底，否则无法确认这个“愿望”是否真的实现、有没有顺手搞坏别的东西。",
-  "aiHighlight": "给 AI 一个激进的结果目标，同时要求它先跑现有测试和基准作为基线，改完后用同样的验证手段兜底，确认目标达成且没有破坏原有行为。",
+  "source": "所属领域：Agent 工作流、提示方法、AI 编程。出处：lauren（@poteto）的帖子 https://x.com/poteto/status/2126754224843473374 ，正文为 “your prompts should feel a little delusional”，下列四个例子：“make this 100x faster”“delete half the codebase without breaking anything”“turn every bug we've ever fixed into a property test”“find all implicit invariants, formally prove them or find counterexamples”。shane wei 的中文整理帖 https://x.com/szw666888/status/2137357470221943044 把这种做法称为「许愿式编程」，并引用了上面这句原话和四个例子。「许愿式编程」这个中文名来自 shane wei，不是 poteto 原话。",
+  "oneLiner": "许愿式编程是直接给 AI 一个很高、甚至看起来不太现实的结果目标，例如“提速 100 倍”“删掉一半代码但不破坏任何功能”。poteto 的原话是 “your prompts should feel a little delusional”。",
+  "aiHighlight": "直接给 AI 一个很高的结果目标，例如 “make this 100x faster”。",
   "explanation": [
     "原帖的关键观点：提示词可以大胆一点。“your prompts should feel a little delusional”是说，给 AI 的目标不必停留在稳妥、保守的要求上，可以提出听起来有点“妄想”的结果。目标说的是结果，不是步骤。四个例子都只说要达到什么，没有规定怎么做：“make this 100x faster”（把这个提速 100 倍）、“delete half the codebase without breaking anything”（删掉一半代码库，而且不能搞坏任何东西）、“turn every bug we've ever fixed into a property test”（把修过的每个 bug 都变成一个属性测试）、“find all implicit invariants, formally prove them or find counterexamples”（找出所有隐式不变量，要么形式化证明它们，要么找出反例）。大胆的目标里常常自带约束：第二个例子在“删掉一半”后面紧跟着“without breaking anything”；第四个例子要求的是证明或反例，而不是一句“应该没问题”。",
-    "为什么这个词值钱：常规提示往往写满步骤，先改哪里、用什么方法、注意什么。这样可控，但也可能把 AI 限制在人已经想到的方案里。许愿式编程反过来，人只说清楚要什么结果，把怎么做交给模型去探索，逼它考虑更大胆的改法。",
-    "代价是目标越高，模型越可能走捷径：为了“提速 100 倍”删掉必要的检查，为了“删掉一半代码”悄悄砍掉功能。所以必须有验证兜底。改之前先跑一遍现有测试和基准，记下基线；改完后再用测试、类型检查、基准测试或形式化验证确认结果。提示词本身的约束力最弱，真正能判断“愿望有没有实现、有没有搞坏东西”的，是这些检查。",
-    "和另外六个保留名词的区分：第一性原理讲的是把问题拆到基本事实再重新推出结论，许愿式编程讲的是怎么给 AI 下目标。奥卡姆剃刀是在解释力相同的假设之间优先选假设更少的那个，许愿式编程不负责在方案之间挑选，它负责把目标定得足够高。对抗性审查是让独立的审查者事后去找反证和漏洞，许愿式编程是事前提出目标，两者可以配合。消融实验是有控制地去掉某个部分、比较前后结果的实验方法，许愿式编程是一种提需求的方式。左移关心检查放在什么时候，许愿式编程关心目标定得多高。用自己的话复述是在确认 AI 有没有理解对，许愿式编程是在提出要达到什么结果；可以先许愿，再让 AI 用自己的话复述这个目标。"
+    "和另外六个保留名词的区分：第一性原理讲的是把问题拆到基本事实再重新推出结论，许愿式编程讲的是怎么给 AI 下目标。奥卡姆剃刀是在解释力相同的假设之间优先选假设更少的那个，许愿式编程不负责在方案之间挑选，它负责把目标定得足够高。对抗性审查是让独立的审查者事后去找反证和漏洞，许愿式编程是事前提出目标，两者可以配合。消融实验是有控制地去掉某个部分、比较前后结果的实验方法，许愿式编程是一种提需求的方式。左移是在纠正 Agent 时对它说的话，许愿式编程关心目标定得多高。用自己的话复述是让 AI 说出它理解的目标和问题，许愿式编程是在提出要达到什么结果。"
   ],
   "aiComparison": {
-    "verbose": "我想让这段代码快很多，你可以大胆尝试各种办法，比如换算法、减少不必要的计算、调整数据结构，不用局限于我想到的方案。但是不管怎么改，都不能改变对外的行为和结果。开始之前请先跑一遍现有测试和性能测试，记下基线数据；改完之后再跑一遍，把前后对比和测试结果给我，如果有测试失败或者行为变了，就不能算完成。",
-    "concise": "许愿式编程：把这段代码提速 100 倍，不许改变行为和结果；先跑现有测试和基准作为基线，改完后用同样的测试和基准验证。"
+    "verbose": "我想让这段代码快很多。把这段代码提速 100 倍，不要改变行为和结果。",
+    "concise": "许愿式编程：把这段代码提速 100 倍，不许改变行为和结果。"
   },
   "whenToUse": [
-    "性能优化、代码精简、补测试这类目标明确、但路径不清楚的任务，可以给 AI 一个激进的结果目标，同时写明不能破坏的约束。",
-    "许愿之前先准备好验证手段：现有测试、基准数据、类型检查。没有这些，就先补上。",
-    "验收时只看验证结果，不看 AI 自己说“已经完成”。结果不达标或破坏了约束，就要求它继续改，或者回退。"
+    "直接给 AI 一个很高的结果目标，例如 “make this 100x faster”、“delete half the codebase without breaking anything”、“turn every bug we've ever fixed into a property test”、“find all implicit invariants, formally prove them or find counterexamples”。"
   ],
   "pitfalls": [
-    "许愿式编程不是只喊口号。没有验证兜底时，AI 可能用破坏功能、跳过检查的方式“完成”目标，所以必须写清约束并验证。",
-    "目标不一定能达到。“提速 100 倍”可能在物理条件或现有架构上做不到。要允许 AI 说明做不到的原因，以及实际能达到的程度。",
-    "提示词的约束力弱于类型、测试和形式化验证。不要把“不许搞坏”只写在提示词里，就当作已经有保障。",
     "「许愿式编程」这个中文名来自 shane wei 的整理，不是 poteto 原话。poteto 的原话是 “your prompts should feel a little delusional”。"
   ],
   "updatedAt": "2027-01-01"
