@@ -6,7 +6,7 @@
 
 ## 1. 一句话定义
 
-在 AI 编程里，左移是：每当你发现自己在纠正 Agent，就告诉它 “shift left”。poteto 的原帖只写了这一句，没有解释 “shift left” 具体要 Agent 做什么。
+在 AI 编程里，左移是：每当你发现自己在纠正 Agent，就告诉它 “shift left”。poteto 的原帖只写了这一句，没有解释 “shift left” 具体要 Agent 做什么。她后来转发的 Addy Osmani 帖子把这句话解释为：把能发现这类错误的检查，尽量提前到错误最早可能被发现的环节；先修好这次的错误，再补上让错误漏过去的检查。她自己项目帖里的 “Shift Left” 对照图，也是把事后在评审或生产环境才发现的问题，换成合并前自动拦住的检查。
 
 ## 2. 所属行业/出处
 
@@ -20,13 +20,16 @@
 
 - 中文：每当你发现自己在纠正 Agent，就告诉它 “shift left”。
 
+- poteto 在北京时间 2026-12-27 14:38 转发了 Addy Osmani 的帖子，转发时没有加自己的话：https://x.com/poteto/status/2137075746812371165 。被转发的原文由 Addy Osmani 撰写：https://x.com/addyosmani/status/2137071457217786299 。其中给出的提示词是 “Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.”
+- poteto 在北京时间 2026-12-29 11:17 的项目帖附有一张标题为 “Shift Left” 的对照图，副标题是 “Catch entire classes of bugs before code ever merges.”：https://x.com/poteto/status/2137749795133354178 。这张图对照的是事后发现的问题和合并前自动拦住的检查，不是对 Agent 的指令。
+
 需要注明的地方：
 
 - 这条原帖已经写在现有词条里，并附有同一句原文。本次按帖子 ID 重新读取，作者是 lauren（@poteto），正文与上面一致。
 - 原帖没有解释 “shift left” 的含义，也没有举例说明要把检查放到哪里。
 - 现有词条还写了传统软件工程里的左移测试：把测试提前到生命周期更早的阶段。那一处依据的是英文维基百科 [Shift-left testing](https://en.wikipedia.org/wiki/Shift-left_testing)，不是这条原帖。
 - 现有词条还写了 shane wei 的注释「发现错误立刻把检查前移」。这是 shane wei 的说法，不是这条原帖的原文。
-- 现有词条还写了 poteto 2026-12-27 转发 Addy Osmani 的帖子。本次重写以指定的这条原帖为准，没有重新核对那次转发。
+- 后来核对了 poteto 2026-12-27 的转发。她转发时没有加自己的话，被转发的解释和提示词是 Addy Osmani 写的。
 
 ## 3. 核心拆解（大白话解释）
 
@@ -45,10 +48,9 @@
 
 ### 现实工作用法
 
-- 当你发现自己在纠正 Agent 的错误时，按原帖对它说 “shift left”。
-- 如果采用现有词条的理解，可以接着看它有没有把能发现这类错误的检查放到更早的环节。这一步不是原帖写明的。
-
-以上是根据原帖整理的用法。原帖没有给出更具体的步骤。
+- 当你发现自己在纠正 Agent 的错误时，可以对它说 “shift left”。这是 poteto 原帖的原话。
+- 如果要让 Agent 知道具体做什么，用这句：Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.
+- 这句提示词来自 Addy Osmani 的帖子。poteto 转发了那条帖子，但没有加上自己的话。不要把这句写成 poteto 原帖的原文。
 
 ### 与 AI 对话时的对比
 
@@ -58,9 +60,9 @@
 
 精准写法：
 
-> shift left
+> Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.
 
-原帖给出的说法就是 “shift left”。啰嗦写法里“不要只改这一处”“让检查更早生效”，是按现有词条的理解补上的，不是原帖原文。
+这句提示词来自 Addy Osmani 的帖子，不是 poteto 原帖的原文。poteto 原帖的原话是 “shift left”。
 
 ## 5. 常见误区与适用边界
 
