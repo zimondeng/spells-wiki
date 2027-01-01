@@ -11,3 +11,4 @@
 - 2027-01-01：经用户确认通过「确信度追问」草稿，将草稿原样写入 `wiki/terms/conviction-check.md`，并生成 `wiki/terms/conviction-check.json`，字段与现有词条一致，内容按草稿。来源是 lauren（@poteto）2026-12-31 的帖子 https://x.com/poteto/status/2138460115108057535 。「确信度追问」是建议名，原帖没有给这个做法起名。已更新 `wiki/index.md`。其他词条未改动；作品集展示清单未加入该词条，portfolio 未改动。
 - 2027-01-01：经用户确认通过「用自己的话复述」草稿，将草稿原样写入 `wiki/terms/in-your-own-words.md`，并同步更新 `wiki/terms/in-your-own-words.json`，展示内容与草稿一致。出处改为 lauren（@poteto）2026-09-29 的主帖 https://x.com/poteto/status/2104744961904394699 ，并更正了原先“没有找到她直接使用这个说法的原帖”的说法。其他词条和作品集未改动。左移重写草稿仍待审，未写入。
 - 2027-01-01：经用户确认通过「左移」草稿，将草稿原样写入 `wiki/terms/shift-left.md`，并同步更新 `wiki/terms/shift-left.json`，展示内容与草稿一致。出处是 lauren（@poteto）2026-12-20 的主帖 https://x.com/poteto/status/2134680206749352047 。「用自己的话复述」已在上一提交 `b6c2468` 按通过的草稿写入，本次核对后与草稿逐字节一致，未再改动。其他词条和作品集未改动。
+- 2027-01-01：将 `wiki/index.md` 中「左移」和「用自己的话复述」的一句话定义，改为各自已通过草稿里的一句话定义。「左移」正文已在提交 `b75fe12` 按通过的草稿写入，本次核对后与草稿逐字节一致，未再改动正文。其他词条和作品集未改动。
